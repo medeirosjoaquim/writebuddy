@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fbf7f0;
+  --surface: #ffffff;
+  --ghost: #e7e2da;
+  --rule: #cfd6dd;
+  --rule-strong: #94a3b8;
+  --dot: #9aa5b1;
+  --next: #f59e0b;
+  --hit: #22c55e;
+  --ink: #0ea5e9;
+  --warn: #fb923c;
+  --demo: #6366f1;
+  --text: #1f2933;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Children should not be able to select/zoom/callout the tracing surface. */
+svg[role='application'] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.dot-pulse {
+  animation: dot-pulse 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-pulse {
+    animation: none;
+  }
+}
