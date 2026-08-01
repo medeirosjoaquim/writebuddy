@@ -11,12 +11,11 @@ export default function Home() {
             Pick a letter to trace.
           </p>
         </div>
-        <Link
-          href="/fonts"
-          className="rounded-xl px-3 py-2 text-sm font-semibold text-[var(--rule-strong)] hover:text-[var(--ink)]"
-        >
-          Fonts
-        </Link>
+        <nav className="flex gap-2 text-sm font-semibold text-[var(--rule-strong)]">
+          <Link href="/read" className="rounded-xl px-3 py-2 hover:text-[var(--ink)]">Sounds</Link>
+          <Link href="/progress" className="rounded-xl px-3 py-2 hover:text-[var(--ink)]">Progress</Link>
+          <Link href="/fonts" className="rounded-xl px-3 py-2 hover:text-[var(--ink)]">Fonts</Link>
+        </nav>
       </header>
 
       <AlphabetGrid />
