@@ -2,13 +2,18 @@ import * as opentype from 'opentype.js';
 
 export type Font = opentype.Font;
 
-export class FontError extends Error {}
+export class FontError extends Error {
+  constructor(message: string, options?: { cause?: unknown }) {
+    super(message, options);
+    this.name = 'FontError';
+  }
+}
 
 export function parseFont(buf: ArrayBuffer): Font {
   try {
     return opentype.parse(buf);
   } catch (cause) {
-    throw new FontError('This font file could not be read.', { cause });
+    throw new FontError('This font file could not be read. Try a different .ttf or .otf file.', { cause });
   }
 }
 

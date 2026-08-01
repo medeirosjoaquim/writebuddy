@@ -6,10 +6,10 @@ import { HintCaption } from '@/components/HintCaption';
 import { LetterControls } from '@/components/LetterControls';
 import { ModeBadge } from '@/components/ModeBadge';
 import { TraceStage } from '@/components/TraceStage';
+import { useActiveFont } from '@/hooks/useActiveFont';
 import { useDemoPlayer } from '@/hooks/useDemoPlayer';
 import { useTracing } from '@/hooks/useTracing';
 import { playPhoneme } from '@/lib/audio/phonics';
-import { loadFontFromUrl, type Font } from '@/lib/font/loadFont';
 import { ensureDefaultProfile, recordAttempt } from '@/lib/storage/progress';
 import { LATIN_PRINT } from '@/lib/strokes/latin-print';
 import { resolveGlyph } from '@/lib/strokes/resolve';
@@ -22,30 +22,22 @@ export default function TracePage({
   const { letter } = use(params);
   const char = decodeURIComponent(letter).slice(0, 1) || 'A';
 
-  const [font, setFont] = useState<Font | null>(null);
-  const [err, setErr] = useState<string | null>(null);
+  const active = useActiveFont();
+  const font = active.font;
+  const err = active.error;
   const [demoOn, setDemoOn] = useState(true);
   const [replayKey, setReplayKey] = useState(0);
 
+  // Bootstrap the implicit profile so attempts have somewhere to land.
   useEffect(() => {
-    let cancelled = false;
-    // Bootstrap the implicit profile so attempts have somewhere to land.
     void ensureDefaultProfile();
-    loadFontFromUrl('/fonts/school-print.ttf')
-      .then((f) => {
-        if (!cancelled) setFont(f);
-      })
-      .catch((e) => {
-        if (!cancelled) setErr(e instanceof Error ? e.message : String(e));
-      });
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
+  // Uploaded fonts have no authored centerlines that match their shapes, so
+  // they fall back to outline tracing; the bundled font uses LATIN_PRINT.
   const glyph = useMemo(
-    () => (font ? resolveGlyph(font, char, LATIN_PRINT) : null),
-    [font, char],
+    () => (font ? resolveGlyph(font, char, active.isBundled ? LATIN_PRINT : null) : null),
+    [font, char, active.isBundled],
   );
   const tracks = glyph?.tracks ?? [];
 
