@@ -4,12 +4,14 @@ import { use, useEffect, useMemo, useState } from 'react';
 import { Celebration } from '@/components/Celebration';
 import { HintCaption } from '@/components/HintCaption';
 import { LetterControls } from '@/components/LetterControls';
+import { ModeBadge } from '@/components/ModeBadge';
 import { TraceStage } from '@/components/TraceStage';
 import { useDemoPlayer } from '@/hooks/useDemoPlayer';
 import { useTracing } from '@/hooks/useTracing';
 import { playPhoneme } from '@/lib/audio/phonics';
 import { loadFontFromUrl, type Font } from '@/lib/font/loadFont';
 import { ensureDefaultProfile, recordAttempt } from '@/lib/storage/progress';
+import { LATIN_PRINT } from '@/lib/strokes/latin-print';
 import { resolveGlyph } from '@/lib/strokes/resolve';
 
 export default function TracePage({
@@ -42,7 +44,7 @@ export default function TracePage({
   }, []);
 
   const glyph = useMemo(
-    () => (font ? resolveGlyph(font, char, null) : null),
+    () => (font ? resolveGlyph(font, char, LATIN_PRINT) : null),
     [font, char],
   );
   const tracks = glyph?.tracks ?? [];
@@ -107,9 +109,7 @@ export default function TracePage({
           <span className="text-lg font-semibold uppercase tracking-wide text-[var(--text)]">
             {char}
           </span>
-          <span className="rounded-full bg-[var(--ghost)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--rule-strong)]">
-            {glyph.mode}
-          </span>
+          <ModeBadge mode={glyph.mode} />
         </div>
 
         <div className="aspect-square w-full rounded-[2rem] bg-[var(--surface)] shadow-lg">
