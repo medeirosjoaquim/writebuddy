@@ -62,6 +62,9 @@ export type TracingApi = {
 export function useTracing(tracks: Track[]): TracingApi {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const activePointer = useRef<number | null>(null);
+  // Once a stylus is seen this session, ignore touch so a resting palm or
+  // palm-touch can't hijack the trace (spec §19, non-negotiable).
+  const seenPen = useRef(false);
   const [state, setState] = useState<TracingState>(INITIAL);
 
   const totalDots = useMemo(
@@ -88,6 +91,9 @@ export function useTracing(tracks: Track[]): TracingApi {
     (e: React.PointerEvent<SVGSVGElement>) => {
       const svg = svgRef.current;
       if (!svg) return;
+      // Pen priority: after a stylus is used, touch (palm/finger) is ignored.
+      if (e.pointerType === 'pen') seenPen.current = true;
+      if (seenPen.current && e.pointerType !== 'pen') return;
       // Palm rejection: only one pointer drives the trace at a time.
       if (activePointer.current !== null) return;
       const p = toSvgPoint(svg, e.clientX, e.clientY);
