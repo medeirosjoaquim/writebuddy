@@ -1,0 +1,19 @@
+{
+  "name": "WriteBuddy — learn to write letters",
+  "short_name": "WriteBuddy",
+  "description": "Trace letters and learn their sounds with a finger or stylus.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf7f0",
+  "theme_color": "#fbf7f0",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#fbf7f0" />
+  <g fill="none">
+    <line x1="96" y1="96" x2="416" y2="96" stroke="#cfd6dd" stroke-width="6" stroke-dasharray="14 18" />
+    <line x1="96" y1="416" y2="416" x2="416" stroke="#94a3b8" stroke-width="12" />
+  </g>
+  <!-- Stylized "A" centerline with traced dots, in the brand ink colour -->
+  <path d="M 256 150 L 176 392 M 256 150 L 336 392 M 208 312 L 304 312"
+        stroke="#0ea5e9" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="256" cy="150" r="30" fill="#f59e0b" />
+  <circle cx="208" cy="312" r="22" fill="#22c55e" />
+  <circle cx="176" cy="392" r="22" fill="#22c55e" />
+</svg>
