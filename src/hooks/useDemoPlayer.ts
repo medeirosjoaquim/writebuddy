@@ -16,7 +16,16 @@ export type DemoState = {
 
 const IDLE: DemoState = { strokeIndex: 0, pen: null, drawn: 0, playing: false };
 
-export function useDemoPlayer(tracks: Track[], enabled: boolean): DemoState {
+/**
+ * @param replayKey Bump this to replay the demo (e.g. from a "Watch again"
+ *   button). Without it, re-enabling an already-enabled demo (true -> true)
+ *   would not restart the animation, because the effect deps would not change.
+ */
+export function useDemoPlayer(
+  tracks: Track[],
+  enabled: boolean,
+  replayKey = 0,
+): DemoState {
   const [state, setState] = useState<DemoState>(IDLE);
   const raf = useRef<number | null>(null);
 
@@ -42,10 +51,20 @@ export function useDemoPlayer(tracks: Track[], enabled: boolean): DemoState {
     let travelled = 0;
     let pausedUntil = 0;
     let last = performance.now();
+    let first = true;
 
     const tick = (now: number) => {
-      const dt = (now - last) / 1000;
+      // Clamp dt >= 0: the first RAF timestamp can land fractionally before
+      // the performance.now() captured above, which would otherwise push the
+      // pen backwards by a few units.
+      const dt = Math.max(0, (now - last) / 1000);
       last = now;
+      if (first) {
+        // First frame just calibrates the clock; don't advance yet.
+        first = false;
+        raf.current = requestAnimationFrame(tick);
+        return;
+      }
 
       if (now < pausedUntil) {
         raf.current = requestAnimationFrame(tick);
@@ -82,9 +101,10 @@ export function useDemoPlayer(tracks: Track[], enabled: boolean): DemoState {
       raf.current = requestAnimationFrame(tick);
     };
 
+    setState({ strokeIndex: 0, pen: null, drawn: 0, playing: true });
     raf.current = requestAnimationFrame(tick);
     return stop;
-  }, [enabled, tracks]);
+  }, [enabled, tracks, replayKey]);
 
   return state;
 }

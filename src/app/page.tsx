@@ -1,6 +1,4 @@
-import Link from 'next/link';
-
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+import { AlphabetGrid } from '@/components/AlphabetGrid';
 
 export default function Home() {
   return (
@@ -12,17 +10,7 @@ export default function Home() {
         </p>
       </header>
 
-      <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 md:grid-cols-8">
-        {LETTERS.map((l) => (
-          <Link
-            key={l}
-            href={`/trace/${l}`}
-            className="grid aspect-square place-items-center rounded-2xl bg-[var(--surface)] text-3xl font-bold text-[var(--text)] shadow transition hover:scale-105 hover:bg-[var(--ghost)]"
-          >
-            {l}
-          </Link>
-        ))}
-      </div>
+      <AlphabetGrid />
     </main>
   );
 }

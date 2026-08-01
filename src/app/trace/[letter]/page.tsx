@@ -1,10 +1,15 @@
 'use client';
 
 import { use, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { Celebration } from '@/components/Celebration';
+import { HintCaption } from '@/components/HintCaption';
+import { LetterControls } from '@/components/LetterControls';
 import { TraceStage } from '@/components/TraceStage';
+import { useDemoPlayer } from '@/hooks/useDemoPlayer';
 import { useTracing } from '@/hooks/useTracing';
+import { playPhoneme } from '@/lib/audio/phonics';
 import { loadFontFromUrl, type Font } from '@/lib/font/loadFont';
+import { ensureDefaultProfile, recordAttempt } from '@/lib/storage/progress';
 import { resolveGlyph } from '@/lib/strokes/resolve';
 
 export default function TracePage({
@@ -17,9 +22,13 @@ export default function TracePage({
 
   const [font, setFont] = useState<Font | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [demoOn, setDemoOn] = useState(true);
+  const [replayKey, setReplayKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
+    // Bootstrap the implicit profile so attempts have somewhere to land.
+    void ensureDefaultProfile();
     loadFontFromUrl('/fonts/school-print.ttf')
       .then((f) => {
         if (!cancelled) setFont(f);
@@ -39,12 +48,43 @@ export default function TracePage({
   const tracks = glyph?.tracks ?? [];
 
   const trace = useTracing(tracks);
+  const demo = useDemoPlayer(tracks, demoOn, replayKey);
 
-  // Reset whenever the letter changes. `trace` is a new object each render, so
-  // we must NOT depend on it here (only on the stable `reset` callback).
+  // Reset and replay the demo whenever the letter changes.
   useEffect(() => {
+    setDemoOn(true);
+    setReplayKey((k) => k + 1);
     trace.reset();
   }, [char, trace.reset]);
+
+  // The demo stops the instant the child begins to draw.
+  useEffect(() => {
+    if (trace.state.status === 'drawing' && demoOn) setDemoOn(false);
+  }, [trace.state.status, demoOn]);
+
+  // On completion: play the phoneme and record a durable attempt.
+  useEffect(() => {
+    if (trace.state.status !== 'letter-done') return;
+    playPhoneme(char);
+    void recordAttempt({
+      char,
+      at: Date.now(),
+      accuracy: trace.accuracy,
+      completed: true,
+      restarts: trace.state.restarts,
+      durationMs: trace.state.startedAt ? performance.now() - trace.state.startedAt : 0,
+    });
+  }, [trace.state.status, trace.accuracy, trace.state.restarts, trace.state.startedAt, char]);
+
+  const watchAgain = () => {
+    trace.reset();
+    setDemoOn(true);
+    setReplayKey((k) => k + 1);
+  };
+  const tryAgain = () => {
+    trace.reset();
+    setDemoOn(false);
+  };
 
   if (err) {
     return (
@@ -61,28 +101,15 @@ export default function TracePage({
   }
 
   return (
-    <main className="flex h-dvh flex-col items-center justify-center gap-4 bg-[var(--bg)] p-4">
+    <main className="flex h-dvh flex-col items-center justify-center gap-5 bg-[var(--bg)] p-4">
       <div className="w-full max-w-[min(92vw,78dvh)]">
         <div className="mb-3 flex items-center justify-between px-1">
-          <Link
-            href="/"
-            className="rounded-xl px-4 py-2 text-lg font-semibold text-[var(--ink)] hover:underline"
-          >
-            ← Letters
-          </Link>
           <span className="text-lg font-semibold uppercase tracking-wide text-[var(--text)]">
-            {char}{' '}
-            <span className="text-sm font-normal text-[var(--rule-strong)]">
-              ({glyph.mode})
-            </span>
+            {char}
           </span>
-          <button
-            type="button"
-            onClick={trace.reset}
-            className="rounded-xl bg-[var(--ink)] px-5 py-2 text-lg font-semibold text-white shadow"
-          >
-            Try again
-          </button>
+          <span className="rounded-full bg-[var(--ghost)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--rule-strong)]">
+            {glyph.mode}
+          </span>
         </div>
 
         <div className="aspect-square w-full rounded-[2rem] bg-[var(--surface)] shadow-lg">
@@ -92,7 +119,7 @@ export default function TracePage({
             guides={glyph.guides}
             tracks={tracks}
             state={trace.state}
-            demo={null}
+            demo={demoOn ? demo : null}
             onPointerDown={trace.onPointerDown}
             onPointerMove={trace.onPointerMove}
             onPointerUp={trace.onPointerUp}
@@ -100,9 +127,11 @@ export default function TracePage({
         </div>
       </div>
 
-      {trace.state.status === 'letter-done' && (
-        <p className="text-3xl font-bold text-[var(--hit)]">⭐ You did it!</p>
-      )}
+      <HintCaption hint={tracks[trace.state.strokeIndex]?.hint} />
+
+      <LetterControls char={char} onWatch={watchAgain} onRetry={tryAgain} />
+
+      {trace.state.status === 'letter-done' && <Celebration char={char} />}
     </main>
   );
 }
