@@ -8,6 +8,7 @@ import {
   practiceCount,
   type Profile,
 } from '@/lib/storage/progress';
+import { useI18n } from '@/hooks/useI18n';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -16,6 +17,7 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  * and whether it's mastered (3 clean completions at ≥80% accuracy).
  */
 export default function ProgressPage() {
+  const { t } = useI18n();
   const [profile, setProfile] = useState<Profile | null>(null);
 
   useEffect(() => {
@@ -29,25 +31,25 @@ export default function ProgressPage() {
     <main className="mx-auto flex min-h-dvh max-w-4xl flex-col gap-6 p-6">
       <header className="flex items-end justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Progress</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t('progress.title')}</h1>
           <p className="mt-1 text-[var(--rule-strong)]">
-            {profile ? `Profile: ${profile.avatar} ${profile.name}` : 'Loading…'}
+            {profile ? t('progress.profile', { name: `${profile.avatar} ${profile.name}` }) : t('trace.loading')}
           </p>
         </div>
         <Link href="/" className="rounded-xl px-4 py-2 font-semibold text-[var(--ink)] hover:underline">
-          ← Back
+          ← {t('nav.back')}
         </Link>
       </header>
 
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <Stat label="Letters practiced" value={`${practiced} / 26`} />
-        <Stat label="Mastered" value={`${mastered} / 26`} />
+        <Stat label={t('progress.practiced')} value={`${practiced} / 26`} />
+        <Stat label={t('progress.mastered')} value={`${mastered} / 26`} />
         <Stat
-          label="Total attempts"
+          label={t('progress.totalAttempts')}
           value={`${profile?.attempts.length ?? 0}`}
         />
         <Stat
-          label="Avg accuracy"
+          label={t('progress.avgAccuracy')}
           value={
             profile && profile.attempts.length
               ? `${Math.round(
@@ -77,7 +79,7 @@ export default function ProgressPage() {
             >
               <div className="text-2xl font-bold">{l}</div>
               <div className="text-xs opacity-90">
-                {done ? '⭐ mastered' : count > 0 ? `${count}×` : '—'}
+                {done ? `⭐ ${t('progress.masteredLabel')}` : count > 0 ? `${count}×` : t('progress.none')}
               </div>
             </div>
           );

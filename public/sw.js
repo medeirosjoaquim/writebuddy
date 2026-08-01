@@ -2,17 +2,18 @@
 // Strategy: precache the font + audio on install; runtime-cache navigations
 // (network-first, fall back to cache) and same-origin assets (cache-first).
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PRECACHE = `writebuddy-precache-${VERSION}`;
 const RUNTIME = `writebuddy-runtime-${VERSION}`;
 
 const PHONEMES = 'abcdefghijklmnopqrstuvwxyz0123456789'.split('');
+const LOCALES = ['en', 'pt-br'];
 const PRECACHE_URLS = [
   '/',
   '/fonts/school-print.ttf',
   '/manifest.webmanifest',
   '/icon.svg',
-  ...PHONEMES.map((c) => `/audio/phonics/${c}.mp3`),
+  ...LOCALES.flatMap((loc) => PHONEMES.map((c) => `/audio/phonics/${loc}/${c}.mp3`)),
   '/audio/cues/star.mp3',
   '/audio/cues/tap.mp3',
   '/audio/cues/again.mp3',

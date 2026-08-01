@@ -3,6 +3,7 @@
 import { CANVAS, DOT_RADIUS } from '@/lib/constants';
 import type { DemoState } from '@/hooks/useDemoPlayer';
 import type { TracingState } from '@/hooks/useTracing';
+import { useI18n } from '@/hooks/useI18n';
 import type { GuideLines, Pt, Track } from '@/lib/types';
 
 type Props = {
@@ -30,6 +31,7 @@ export function TraceStage({
   onPointerMove,
   onPointerUp,
 }: Props) {
+  const { t } = useI18n();
   return (
     <svg
       ref={svgRef}
@@ -37,7 +39,7 @@ export function TraceStage({
       className="h-full w-full select-none"
       style={{ touchAction: 'none' }}
       role="application"
-      aria-label={`Trace the letter ${state.strokeIndex + 1}`}
+      aria-label={t('traceStage.aria', { n: state.strokeIndex + 1 })}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

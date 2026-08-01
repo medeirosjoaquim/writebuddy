@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { playCue } from '@/lib/audio/phonics';
+import { useI18n } from '@/hooks/useI18n';
 
 type Props = { char: string };
 
@@ -10,6 +11,7 @@ type Props = { char: string };
  * prefers-reduced-motion by fading instead of animating.
  */
 export function Celebration({ char }: Props) {
+  const { t } = useI18n();
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ export function Celebration({ char }: Props) {
             ⭐
           </div>
           <div className="mt-2 text-4xl font-bold text-[var(--hit)]">
-            Great {char}!
+            {t('celebration.great', { char })}
           </div>
         </div>
       </div>

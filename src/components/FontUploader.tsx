@@ -5,6 +5,7 @@ import { hasGlyph, loadFontFromFile, FontError, type Font } from '@/lib/font/loa
 import { renderGlyph } from '@/lib/font/glyphPath';
 import { tracksFromGlyphOutline } from '@/lib/geometry/tracks';
 import { saveUploadedFont } from '@/lib/storage/fonts';
+import { useI18n } from '@/hooks/useI18n';
 import type { Pt } from '@/lib/types';
 
 const COVERAGE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'.split('');
@@ -23,6 +24,7 @@ type Props = {
  * glyph with its generated outline dots, then store it and make it active.
  */
 export function FontUploader({ onSaved }: Props) {
+  const { t } = useI18n();
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState<string | null>(null);
   const [font, setFont] = useState<Font | null>(null);
@@ -40,7 +42,7 @@ export function FontUploader({ onSaved }: Props) {
 
     if (file.size > MAX_BYTES) {
       setStatus('error');
-      setMessage(`That file is ${(file.size / 1024 / 1024).toFixed(1)} MB. The limit is 8 MB.`);
+      setMessage(t('uploader.sizeError', { size: (file.size / 1024 / 1024).toFixed(1) }));
       return;
     }
 
@@ -52,7 +54,7 @@ export function FontUploader({ onSaved }: Props) {
       setMessage(
         e instanceof FontError
           ? e.message
-          : 'This font file could not be read. Try a different .ttf or .otf file.',
+          : t('uploader.genericError'),
       );
       return;
     }
@@ -71,10 +73,7 @@ export function FontUploader({ onSaved }: Props) {
     setPreviews(built);
     setStatus('ready');
     if (miss.length > 5) {
-      setMessage(
-        `This font is missing ${miss.length} of the 62 traced characters: ${miss.join(' ')}. ` +
-          'Tracing will skip them.',
-      );
+      setMessage(t('uploader.coverageWarn', { count: miss.length, chars: miss.join(' ') }));
     }
   }, []);
 
@@ -102,7 +101,7 @@ export function FontUploader({ onSaved }: Props) {
     setPreviews([]);
     setFileName('');
     if (inputRef.current) inputRef.current.value = '';
-  }, [font, fileName, onSaved]);
+  }, [font, fileName, onSaved, t]);
 
   return (
     <section className="rounded-2xl bg-[var(--surface)] p-5 shadow">
@@ -118,8 +117,8 @@ export function FontUploader({ onSaved }: Props) {
           dragging ? 'border-[var(--ink)] bg-[#eaf6fd]' : 'border-[var(--rule)]'
         }`}
       >
-        <p className="text-lg font-semibold">Drop a font here, or tap to choose</p>
-        <p className="mt-1 text-sm text-[var(--rule-strong)]">.ttf, .otf, or .woff — .woff2 is not supported</p>
+        <p className="text-lg font-semibold">{t('uploader.drop')}</p>
+        <p className="mt-1 text-sm text-[var(--rule-strong)]">{t('uploader.formats')}</p>
         <input
           ref={inputRef}
           type="file"
@@ -132,7 +131,7 @@ export function FontUploader({ onSaved }: Props) {
         />
       </div>
 
-      {status === 'parsing' && <p className="mt-4 text-lg">Reading font…</p>}
+      {status === 'parsing' && <p className="mt-4 text-lg">{t('uploader.reading')}</p>}
 
       {status === 'error' && (
         <p className="mt-4 rounded-xl bg-[#fdecec] p-3 text-[#b91c1c]">{message}</p>
@@ -147,7 +146,7 @@ export function FontUploader({ onSaved }: Props) {
               onClick={onConfirm}
               className="rounded-xl bg-[var(--hit)] px-5 py-2 font-semibold text-white shadow hover:opacity-90"
             >
-              Save &amp; use this font
+              {t('uploader.save')}
             </button>
           </div>
 
@@ -156,12 +155,11 @@ export function FontUploader({ onSaved }: Props) {
           )}
 
           <p className="mb-2 rounded-xl bg-[var(--ghost)] p-3 text-sm text-[var(--text)]">
-            Uploaded fonts use <strong>outline tracing</strong>. Letters are traced around
-            their edge, not along the writing stroke.
+            {t('uploader.outlineNotice')}
           </p>
 
           <p className="mb-2 text-sm font-semibold text-[var(--rule-strong)]">
-            Preview ({previews.length}/62 covered{missing.length > 0 ? `, missing: ${missing.join(' ')}` : ''})
+            {t('uploader.preview')} ({t('uploader.covered', { count: previews.length })}{missing.length > 0 ? `, ${t('uploader.missing', { chars: missing.join(' ') })}` : ''})
           </p>
           <div className="grid grid-cols-6 gap-2 sm:grid-cols-10 md:grid-cols-12">
             {previews.map((p) => (

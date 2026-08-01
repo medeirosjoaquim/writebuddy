@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { playPhoneme } from '@/lib/audio/phonics';
+import { useI18n } from '@/hooks/useI18n';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const WORDS = ['cat', 'dog', 'sun', 'hat', 'pig', 'bus'];
@@ -12,6 +13,7 @@ const WORDS = ['cat', 'dog', 'sun', 'hat', 'pig', 'bus'];
  * letters in turn to sound them out, then hear the whole word played through.
  */
 export default function ReadPage() {
+  const { t } = useI18n();
   const [big, setBig] = useState<string>('A');
   const [saying, setSaying] = useState<string | null>(null);
 
@@ -32,19 +34,20 @@ export default function ReadPage() {
     step();
   };
 
-  useEffect(() => {
-    playPhoneme(big);
-  }, [big]);
+  const pick = (l: string) => {
+    setBig(l);
+    playPhoneme(l);
+  };
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-4xl flex-col gap-6 p-6">
       <header className="flex items-end justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Sounds</h1>
-          <p className="mt-1 text-[var(--rule-strong)]">Tap a letter to hear its sound.</p>
+          <h1 className="text-3xl font-bold tracking-tight">{t('read.title')}</h1>
+          <p className="mt-1 text-[var(--rule-strong)]">{t('read.subtitle')}</p>
         </div>
         <Link href="/" className="rounded-xl px-4 py-2 font-semibold text-[var(--ink)] hover:underline">
-          ← Back
+          ← {t('nav.back')}
         </Link>
       </header>
 
@@ -53,13 +56,13 @@ export default function ReadPage() {
       </section>
 
       <section>
-        <h2 className="mb-2 text-lg font-semibold">Letters</h2>
+        <h2 className="mb-2 text-lg font-semibold">{t('read.letters')}</h2>
         <div className="grid grid-cols-6 gap-2 sm:grid-cols-9">
           {LETTERS.map((l) => (
             <button
               key={l}
               type="button"
-              onClick={() => setBig(l)}
+              onClick={() => pick(l)}
               className="grid min-h-[64px] place-items-center rounded-xl bg-[var(--surface)] text-2xl font-bold text-[var(--text)] shadow transition hover:scale-105 hover:bg-[var(--ghost)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
             >
               {l}
@@ -69,7 +72,7 @@ export default function ReadPage() {
       </section>
 
       <section>
-        <h2 className="mb-2 text-lg font-semibold">Sound out a word</h2>
+        <h2 className="mb-2 text-lg font-semibold">{t('read.words')}</h2>
         <div className="flex flex-wrap gap-3">
           {WORDS.map((w) => (
             <div
@@ -96,7 +99,7 @@ export default function ReadPage() {
                 onClick={() => sayWord(w)}
                 className="ml-1 rounded-xl bg-[var(--hit)] px-3 py-2 font-semibold text-white hover:opacity-90"
               >
-                ▶ say it
+                ▶ {t('read.sayIt')}
               </button>
             </div>
           ))}

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useI18n } from '@/hooks/useI18n';
 import { isMastered, practiceCount, loadProfiles, type Profile } from '@/lib/storage/progress';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
@@ -26,6 +27,7 @@ const TILE_STYLES: Record<LetterState, string> = {
  * fully keyboard navigable (it is a grid of native links).
  */
 export function AlphabetGrid() {
+  const { t } = useI18n();
   const [profile, setProfile] = useState<Profile | null>(null);
 
   useEffect(() => {
@@ -50,9 +52,9 @@ export function AlphabetGrid() {
             key={l}
             href={`/trace/${l}`}
             role="listitem"
-            aria-label={`Trace letter ${l}${
-              state === 'mastered' ? ', mastered' : state === 'practiced' ? ', practiced' : ''
-            }`}
+            aria-label={t('alphabet.traceLetter', { letter: l }) + (
+              state === 'mastered' ? t('alphabet.mastered') : state === 'practiced' ? t('alphabet.practiced') : ''
+            )}
             className={`grid min-h-[88px] aspect-square place-items-center rounded-2xl text-4xl font-bold shadow transition hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] ${TILE_STYLES[state]}`}
           >
             <span className="relative">

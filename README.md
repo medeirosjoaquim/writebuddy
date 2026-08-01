@@ -56,10 +56,27 @@ and direction by hand, then run `npm run validate`.
 
 ## Audio
 
-`public/audio/phonics/*.mp3` currently contains **placeholder tones** per
-letter. These must be replaced with real phoneme recordings (/b/, /k/, …) —
-**not** letter names ("bee", "see") and **not** `speechSynthesis` (which says
-letter names). See spec §15 and §24 open question #2.
+`public/audio/phonics/{locale}/{char}.mp3` currently contains **placeholder
+tones** per letter, in two locale folders (`en`, `pt-br`). These must be
+replaced with real phoneme recordings (/b/, /k/, …) — **not** letter names
+("bee", "see") and **not** `speechSynthesis` (which says letter names). See
+spec §15 and §24 open question #2.
+
+## Languages
+
+The UI is localized for **English (US)** and **Português (BR)**; an always-visible
+toggle (top-right) switches and persists the choice (`writebuddy.locale`).
+
+- UI strings: `src/lib/i18n/messages.ts`
+- Authored stroke hints: `src/lib/i18n/hints.ts` (keyed by the English source
+  string, with pt-BR translations)
+- Phoneme audio is locale-keyed (`/audio/phonics/{en|pt-br}/…`) so each
+  language can ship its own recordings.
+
+Adding a locale: add it to `LOCALES`/`MESSAGES` in `messages.ts`, translate the
+hints in `hints.ts`, and drop recordings into
+`public/audio/phonics/<locale>/`. The `<html lang>` attribute and phoneme path
+update automatically.
 
 ## Layout
 
@@ -79,9 +96,9 @@ scripts/          validate-strokes.ts, skeletonize.py
 
 ## Status
 
-- ✅ Phase 1 — vertical slice (outline-mode tracing engine)
-- ✅ Phase 2 — teaching layer (demo, audio, celebration, grid, persistence)
-- ✅ Phase 3 — authored centerlines for A–Z a–z 0–9
-- ✅ Phase 4 — font upload (outline fallback)
-- ⬜ Phase 5 — reading (letter→sound drill, CVC words)
-- ⬜ Phase 6 — polish (profiles, PWA, left-handed mode, cursive)
+- ✅ Phase 1–4 — tracing engine, teaching layer, authored centerlines, font upload
+- ✅ Localization (en / pt-BR) with a persistent language toggle
+- ✅ Offline PWA + persistent sound toggle + /progress
+- ✅ /read letter→sound drill + CVC word blending
+- ⬜ Remaining (Phase 6): multiple child profiles, left-handed mode, adult
+  lock, optional cursive `StrokeSet`, Playwright E2E

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist } from 'next/font/google';
 import { AudioUnlock } from '@/components/AudioUnlock';
+import { I18nProvider } from '@/components/I18nProvider';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
 import { SoundToggle } from '@/components/SoundToggle';
 import './globals.css';
@@ -33,10 +35,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full">
-        <AudioUnlock />
-        <SoundToggle />
-        <ServiceWorkerRegister />
-        {children}
+        <I18nProvider>
+          <AudioUnlock />
+          <SoundToggle />
+          <LanguageSwitcher />
+          <ServiceWorkerRegister />
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );

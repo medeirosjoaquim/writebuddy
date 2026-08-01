@@ -1,3 +1,5 @@
+import type { Locale } from '@/lib/i18n/messages';
+
 const cache = new Map<string, HTMLAudioElement>();
 
 const SOUND_KEY = 'writebuddy.soundEnabled';
@@ -13,24 +15,32 @@ export function setSoundEnabled(on: boolean): void {
   localStorage.setItem(SOUND_KEY, on ? 'on' : 'off');
 }
 
-function key(char: string): string {
-  // Lowercase and uppercase share one phoneme file.
-  return char.toLowerCase();
+// Phonemes are locale-keyed (pt-BR pronunciation differs from English). The
+// provider updates this on mount and whenever the language changes.
+let phonemeLocale: Locale = 'en';
+
+export function setPhonemeLocale(locale: Locale): void {
+  phonemeLocale = locale;
+}
+
+function phonemeUrl(char: string): string {
+  // Lowercase and uppercase share one phoneme file, within the locale folder.
+  // Locale is lowercased for the URL (folders are lowercase; matches SW precache).
+  return `/audio/phonics/${phonemeLocale.toLowerCase()}/${char.toLowerCase()}.mp3`;
 }
 
 export function preloadPhoneme(char: string): void {
-  const k = key(char);
-  if (cache.has(k)) return;
-  const audio = new Audio(`/audio/phonics/${k}.mp3`);
+  const url = phonemeUrl(char);
+  if (cache.has(url)) return;
+  const audio = new Audio(url);
   audio.preload = 'auto';
-  cache.set(k, audio);
+  cache.set(url, audio);
 }
 
 export function playPhoneme(char: string): void {
   if (!isSoundEnabled()) return;
-  const k = key(char);
-  preloadPhoneme(k);
-  const audio = cache.get(k);
+  preloadPhoneme(char);
+  const audio = cache.get(phonemeUrl(char));
   if (!audio) return;
   audio.currentTime = 0;
   void audio.play().catch(() => {
@@ -40,6 +50,7 @@ export function playPhoneme(char: string): void {
 
 export function playCue(name: 'star' | 'tap' | 'again'): void {
   if (!isSoundEnabled()) return;
+  // Cues are language-neutral.
   const audio = new Audio(`/audio/cues/${name}.mp3`);
   void audio.play().catch(() => {});
 }

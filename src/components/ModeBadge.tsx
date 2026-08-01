@@ -1,5 +1,6 @@
 'use client';
 
+import { useI18n } from '@/hooks/useI18n';
 import type { TraceMode } from '@/lib/types';
 
 type Props = { mode: TraceMode };
@@ -10,21 +11,17 @@ type Props = { mode: TraceMode };
  * Intended for the adult UI only — children never see the distinction.
  */
 export function ModeBadge({ mode }: Props) {
+  const { t } = useI18n();
   const isCenter = mode === 'centerline';
+  const label = isCenter ? t('mode.centerline') : t('mode.outline');
   return (
     <span
-      title={
-        isCenter
-          ? 'Tracing the hand movement (authored strokes).'
-          : 'No authored strokes — tracing the glyph outline as a fallback.'
-      }
+      title={isCenter ? t('mode.centerlineTip') : t('mode.outlineTip')}
       className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
-        isCenter
-          ? 'bg-[#e6f6ec] text-[#15803d]'
-          : 'bg-[var(--ghost)] text-[var(--rule-strong)]'
+        isCenter ? 'bg-[#e6f6ec] text-[#15803d]' : 'bg-[var(--ghost)] text-[var(--rule-strong)]'
       }`}
     >
-      {mode}
+      {label}
     </span>
   );
 }

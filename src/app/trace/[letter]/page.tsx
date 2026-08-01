@@ -9,6 +9,7 @@ import { TraceStage } from '@/components/TraceStage';
 import { useActiveFont } from '@/hooks/useActiveFont';
 import { useDemoPlayer } from '@/hooks/useDemoPlayer';
 import { useTracing } from '@/hooks/useTracing';
+import { useI18n } from '@/hooks/useI18n';
 import { playPhoneme } from '@/lib/audio/phonics';
 import { ensureDefaultProfile, recordAttempt } from '@/lib/storage/progress';
 import { LATIN_PRINT } from '@/lib/strokes/latin-print';
@@ -25,6 +26,7 @@ export default function TracePage({
   const active = useActiveFont();
   const font = active.font;
   const err = active.error;
+  const { t } = useI18n();
   const [demoOn, setDemoOn] = useState(true);
   const [replayKey, setReplayKey] = useState(0);
 
@@ -83,14 +85,14 @@ export default function TracePage({
   if (err) {
     return (
       <main className="grid h-dvh place-items-center p-6 text-center text-xl text-red-600">
-        Could not load the teaching font: {err}
+        {t('trace.fontError', { error: err })}
       </main>
     );
   }
 
   if (!glyph) {
     return (
-      <main className="grid h-dvh place-items-center text-2xl">Loading…</main>
+      <main className="grid h-dvh place-items-center text-2xl">{t('trace.loading')}</main>
     );
   }
 
