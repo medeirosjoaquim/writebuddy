@@ -1,6 +1,7 @@
 'use client';
 
 import { CANVAS, DOT_RADIUS } from '@/lib/constants';
+import { correctPolyline } from '@/lib/geometry/smooth';
 import type { DemoState } from '@/hooks/useDemoPlayer';
 import type { TracingState } from '@/hooks/useTracing';
 import { useI18n } from '@/hooks/useI18n';
@@ -133,11 +134,17 @@ export function TraceStage({
 
       <g fill="none" strokeWidth={26} strokeLinecap="round" strokeLinejoin="round">
         {state.ink.map((pts, i) => (
-          <polyline key={i} points={polyline(pts)} stroke="var(--ink)" />
+          <polyline
+            key={i}
+            points={polyline(correctPolyline(pts, tracks[i]?.dots ?? []))}
+            stroke="var(--ink)"
+          />
         ))}
         {state.current.length > 1 && (
           <polyline
-            points={polyline(state.current)}
+            points={polyline(
+              correctPolyline(state.current, tracks[state.strokeIndex]?.dots ?? []),
+            )}
             stroke={state.offPath ? 'var(--warn)' : 'var(--ink)'}
           />
         )}

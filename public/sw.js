@@ -2,7 +2,7 @@
 // Strategy: precache the font + audio on install; runtime-cache navigations
 // (network-first, fall back to cache) and same-origin assets (cache-first).
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const PRECACHE = `writebuddy-precache-${VERSION}`;
 const RUNTIME = `writebuddy-runtime-${VERSION}`;
 

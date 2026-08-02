@@ -1,10 +1,17 @@
 import type { StrokeSet } from '@/lib/types';
 
 /**
- * Hand-authored centerline strokes for the bundled print alphabet.
+ * Hand-authored centerline strokes for the bundled `school-print.ttf`.
  *
- * Coordinate system: 1000x1000 viewBox, baseline 780, cap height 200,
- * x-height 420, descender 940. Glyphs sit in the band x ∈ [320, 680].
+ * Coordinates were measured directly from the font's rendered glyphs (centered
+ * in the 1000×1000 viewBox, GLYPH_SIZE 700, baseline 780) so the dotted trace
+ * path sits on the true centerline of the visible "ghost" letter.
+ *
+ * Metric lines (measured from school-print.ttf OS/2 table):
+ *   baseline 780 · cap-height ≈ 281 (flat) / ≈ 276 (round overshoot)
+ *   x-height ≈ 425 · descender ≈ 940
+ * Stroke width ≈ 65 (caps) / 63 (lowercase), so centerlines are the glyph
+ * outline inset by ~32 units.
  *
  * Authoring rules (see spec §10):
  *  1. Absolute commands only (M, L, C, Q, Z).
@@ -37,110 +44,110 @@ export const LATIN_PRINT: StrokeSet = {
   A: {
     char: 'A',
     strokes: [
-      { d: 'M 500 200 L 340 780', hint: 'down to the left' },
-      { d: 'M 500 200 L 660 780', hint: 'down to the right' },
-      { d: 'M 400 590 L 600 590', hint: 'across the middle' },
+      { d: 'M 500 281 L 312 780', hint: 'down to the left' },
+      { d: 'M 500 281 L 688 780', hint: 'down to the right' },
+      { d: 'M 382 590 L 618 590', hint: 'across the middle' },
     ],
   },
   B: {
     char: 'B',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'straight down' },
-      { d: 'M 380 230 C 600 230 600 470 380 470', hint: 'around the top' },
-      { d: 'M 380 490 C 620 490 620 780 380 780', hint: 'around the bottom' },
+      { d: 'M 370 281 L 370 780', hint: 'straight down' },
+      { d: 'M 370 303 C 670 303 670 530 370 530', hint: 'around the top' },
+      { d: 'M 370 549 C 658 549 658 780 370 780', hint: 'around the bottom' },
     ],
   },
   C: {
     char: 'C',
     strokes: [
-      { d: 'M 650 290 C 520 190 350 290 350 490 C 350 690 520 790 650 690', hint: 'start at the top, curve around' },
+      { d: 'M 642 312 C 540 250 340 300 340 530 C 340 760 540 808 642 748', hint: 'start at the top, curve around' },
     ],
   },
   D: {
     char: 'D',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'straight down' },
-      { d: 'M 380 220 C 640 220 640 760 380 760', hint: 'around the bump' },
+      { d: 'M 340 281 L 340 780', hint: 'straight down' },
+      { d: 'M 340 303 C 752 303 752 758 340 758', hint: 'around the bump' },
     ],
   },
   E: {
     char: 'E',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'straight down' },
-      { d: 'M 380 200 L 620 200', hint: 'across the top' },
-      { d: 'M 380 490 L 580 490', hint: 'across the middle' },
-      { d: 'M 380 780 L 620 780', hint: 'across the bottom' },
+      { d: 'M 387 281 L 387 780', hint: 'straight down' },
+      { d: 'M 387 281 L 618 281', hint: 'across the top' },
+      { d: 'M 387 530 L 590 530', hint: 'across the middle' },
+      { d: 'M 387 780 L 618 780', hint: 'across the bottom' },
     ],
   },
   F: {
     char: 'F',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'straight down' },
-      { d: 'M 380 200 L 620 200', hint: 'across the top' },
-      { d: 'M 380 490 L 580 490', hint: 'across the middle' },
+      { d: 'M 389 281 L 389 780', hint: 'straight down' },
+      { d: 'M 389 281 L 617 281', hint: 'across the top' },
+      { d: 'M 389 530 L 590 530', hint: 'across the middle' },
     ],
   },
   G: {
     char: 'G',
     strokes: [
-      { d: 'M 660 290 C 520 190 350 290 350 490 C 350 700 530 800 660 700 L 660 560 L 520 560', hint: 'curve around, then across' },
+      { d: 'M 672 312 C 540 250 332 300 332 530 C 332 760 540 808 672 748 L 672 580 L 540 580', hint: 'curve around, then across' },
     ],
   },
   H: {
     char: 'H',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'down the left' },
-      { d: 'M 620 200 L 620 780', hint: 'down the right' },
-      { d: 'M 380 490 L 620 490', hint: 'across the middle' },
+      { d: 'M 339 281 L 339 780', hint: 'down the left' },
+      { d: 'M 661 281 L 661 780', hint: 'down the right' },
+      { d: 'M 339 530 L 661 530', hint: 'across the middle' },
     ],
   },
   I: {
     char: 'I',
     strokes: [
-      { d: 'M 360 200 L 640 200', hint: 'across the top' },
-      { d: 'M 500 200 L 500 780', hint: 'straight down' },
-      { d: 'M 360 780 L 640 780', hint: 'across the bottom' },
+      { d: 'M 385 281 L 615 281', hint: 'across the top' },
+      { d: 'M 500 281 L 500 780', hint: 'straight down' },
+      { d: 'M 385 780 L 615 780', hint: 'across the bottom' },
     ],
   },
   J: {
     char: 'J',
     strokes: [
-      { d: 'M 500 200 L 500 690 C 500 790 370 790 370 680', hint: 'down and hook left' },
+      { d: 'M 595 281 L 595 600 C 595 700 530 772 460 772 C 410 772 380 745 398 712', hint: 'down and hook left' },
     ],
   },
   K: {
     char: 'K',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'straight down' },
-      { d: 'M 640 200 L 380 500', hint: 'down to the middle' },
-      { d: 'M 640 780 L 380 500', hint: 'up to the corner' },
+      { d: 'M 355 281 L 355 780', hint: 'straight down' },
+      { d: 'M 615 303 L 355 500', hint: 'down to the middle' },
+      { d: 'M 650 780 L 355 500', hint: 'up to the corner' },
     ],
   },
   L: {
     char: 'L',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'straight down' },
-      { d: 'M 380 780 L 660 780', hint: 'across the bottom' },
+      { d: 'M 389 281 L 389 780', hint: 'straight down' },
+      { d: 'M 389 780 L 616 780', hint: 'across the bottom' },
     ],
   },
   M: {
     char: 'M',
     strokes: [
-      { d: 'M 360 780 L 360 200 L 500 470 L 640 200 L 640 780', hint: 'down, up, down, up, down' },
+      { d: 'M 320 780 L 320 281 L 500 660 L 680 281 L 680 780', hint: 'down, up, down, up, down' },
     ],
   },
   N: {
     char: 'N',
     strokes: [
-      { d: 'M 370 780 L 370 200 L 630 780 L 630 200', hint: 'down, across, down' },
+      { d: 'M 336 780 L 336 281 L 665 780 L 665 281', hint: 'down, across, down' },
     ],
   },
   O: {
     char: 'O',
     strokes: [
       {
-        d: 'M 500 200 C 400 200 340 300 340 490 C 340 680 400 780 500 780 '
-          + 'C 600 780 660 680 660 490 C 660 300 600 200 500 200 Z',
+        d: 'M 500 304 C 600 304 681 405 681 530 C 681 655 600 757 500 757 '
+          + 'C 400 757 319 655 319 530 C 319 405 400 304 500 304 Z',
         hint: 'start at the top and go around',
       },
     ],
@@ -148,172 +155,172 @@ export const LATIN_PRINT: StrokeSet = {
   P: {
     char: 'P',
     strokes: [
-      { d: 'M 380 780 L 380 200', hint: 'straight down' },
-      { d: 'M 380 220 C 620 220 620 480 380 480', hint: 'around the top' },
+      { d: 'M 374 780 L 374 281', hint: 'straight down' },
+      { d: 'M 374 303 C 702 303 702 540 374 540', hint: 'around the top' },
     ],
   },
   Q: {
     char: 'Q',
     strokes: [
       {
-        d: 'M 500 200 C 400 200 340 300 340 490 C 340 680 400 780 500 780 '
-          + 'C 600 780 660 680 660 490 C 660 300 600 200 500 200 Z',
+        d: 'M 500 304 C 610 304 700 404 700 527 C 700 650 610 750 500 750 '
+          + 'C 390 750 300 650 300 527 C 300 404 390 304 500 304 Z',
         hint: 'start at the top and go around',
       },
-      { d: 'M 560 660 L 660 780', hint: 'add the tail' },
+      { d: 'M 595 695 L 700 845', hint: 'add the tail' },
     ],
   },
   R: {
     char: 'R',
     strokes: [
-      { d: 'M 380 780 L 380 200', hint: 'straight down' },
-      { d: 'M 380 220 C 620 220 620 480 380 480', hint: 'around the top' },
-      { d: 'M 440 470 L 640 780', hint: 'down the leg' },
+      { d: 'M 352 780 L 352 281', hint: 'straight down' },
+      { d: 'M 352 303 C 682 303 682 480 352 480', hint: 'around the top' },
+      { d: 'M 405 470 L 665 780', hint: 'down the leg' },
     ],
   },
   S: {
     char: 'S',
     strokes: [
-      { d: 'M 640 300 C 640 210 380 210 380 340 C 380 460 640 500 640 640 C 640 790 360 790 360 690', hint: 'curve top, curve bottom' },
+      { d: 'M 635 308 C 635 285 366 285 366 360 C 366 470 635 500 635 640 C 635 767 365 767 365 695', hint: 'curve top, curve bottom' },
     ],
   },
   T: {
     char: 'T',
     strokes: [
-      { d: 'M 320 200 L 680 200', hint: 'across the top' },
-      { d: 'M 500 200 L 500 780', hint: 'straight down' },
+      { d: 'M 303 281 L 697 281', hint: 'across the top' },
+      { d: 'M 500 281 L 500 780', hint: 'straight down' },
     ],
   },
   U: {
     char: 'U',
     strokes: [
-      { d: 'M 380 200 L 380 620 C 380 780 620 780 620 620 L 620 200', hint: 'down, around, up' },
+      { d: 'M 345 281 L 345 620 C 345 780 655 780 655 620 L 655 281', hint: 'down, around, up' },
     ],
   },
   V: {
     char: 'V',
-    strokes: [{ d: 'M 360 200 L 500 780 L 640 200', hint: 'down and up' }],
+    strokes: [{ d: 'M 312 281 L 500 780 L 688 281', hint: 'down and up' }],
   },
   W: {
     char: 'W',
-    strokes: [{ d: 'M 340 200 L 420 780 L 500 460 L 580 780 L 660 200', hint: 'down, up, down, up, down' }],
+    strokes: [{ d: 'M 192 281 L 280 780 L 500 500 L 720 780 L 808 281', hint: 'down, up, down, up, down' }],
   },
   X: {
     char: 'X',
     strokes: [
-      { d: 'M 360 200 L 640 780', hint: 'down to the right' },
-      { d: 'M 640 200 L 360 780', hint: 'down to the left' },
+      { d: 'M 322 281 L 678 780', hint: 'down to the right' },
+      { d: 'M 678 281 L 322 780', hint: 'down to the left' },
     ],
   },
   Y: {
     char: 'Y',
     strokes: [
-      { d: 'M 360 200 L 500 470 L 640 200', hint: 'down to the middle and up' },
+      { d: 'M 320 281 L 500 470 L 680 281', hint: 'down to the middle and up' },
       { d: 'M 500 470 L 500 780', hint: 'straight down' },
     ],
   },
   Z: {
     char: 'Z',
-    strokes: [{ d: 'M 340 200 L 660 200 L 340 780 L 660 780', hint: 'across, down, across' }],
+    strokes: [{ d: 'M 319 281 L 681 281 L 319 780 L 681 780', hint: 'across, down, across' }],
   },
 
   // ---------------- Lowercase ----------------
   a: {
     char: 'a',
     strokes: [
-      { d: 'M 600 470 C 480 415 360 460 360 600 C 360 760 480 790 600 745 L 600 420', hint: 'around, then up' },
+      { d: 'M 630 468 C 510 415 370 460 370 600 C 370 760 510 790 630 745 L 630 425', hint: 'around, then up' },
     ],
   },
   b: {
     char: 'b',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'straight down' },
-      { d: 'M 380 500 C 380 420 600 420 600 590 C 600 770 380 770 380 690', hint: 'around the bump' },
+      { d: 'M 378 281 L 378 780', hint: 'straight down' },
+      { d: 'M 378 450 C 701 450 701 780 378 780', hint: 'around the bump' },
     ],
   },
   c: {
     char: 'c',
     strokes: [
-      { d: 'M 620 470 C 560 415 400 420 375 570 C 350 720 520 800 625 730', hint: 'start at the top, curve around, stop' },
+      { d: 'M 610 468 C 555 415 400 420 390 580 C 380 730 540 795 615 730', hint: 'start at the top, curve around, stop' },
     ],
   },
   d: {
     char: 'd',
     strokes: [
-      { d: 'M 620 200 L 620 780', hint: 'straight down' },
-      { d: 'M 620 500 C 620 420 400 420 400 590 C 400 770 620 770 620 690', hint: 'around the bump' },
+      { d: 'M 639 281 L 639 780', hint: 'straight down' },
+      { d: 'M 639 450 C 289 450 289 780 639 780', hint: 'around the bump' },
     ],
   },
   e: {
     char: 'e',
     strokes: [
-      { d: 'M 620 600 C 620 470 400 455 380 590 C 360 750 560 790 630 710', hint: 'across, around the bottom' },
+      { d: 'M 621 600 C 621 470 400 455 378 590 C 358 750 560 790 633 710', hint: 'across, around the bottom' },
     ],
   },
   f: {
     char: 'f',
     strokes: [
-      { d: 'M 600 290 C 600 210 470 200 460 290 L 460 760', hint: 'hook, then down' },
-      { d: 'M 410 540 L 580 540', hint: 'across the middle' },
+      { d: 'M 599 300 C 599 255 510 245 484 300 L 484 780', hint: 'hook, then down' },
+      { d: 'M 430 465 L 580 465', hint: 'across the middle' },
     ],
   },
   g: {
     char: 'g',
     strokes: [
-      { d: 'M 620 470 C 500 420 380 460 380 600 C 380 750 500 790 620 745 L 620 860 C 620 920 560 940 500 910', hint: 'around, then down and tail' },
+      { d: 'M 627 468 C 510 420 380 460 380 600 C 380 750 510 790 627 745 L 627 860 C 627 920 565 940 500 910', hint: 'around, then down and tail' },
     ],
   },
   h: {
     char: 'h',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'straight down' },
-      { d: 'M 380 500 C 380 430 540 420 580 500 C 600 600 600 700 600 780', hint: 'up and around' },
+      { d: 'M 381 281 L 381 780', hint: 'straight down' },
+      { d: 'M 381 500 C 381 442 545 442 585 500 C 605 600 605 700 605 780', hint: 'up and around' },
     ],
   },
   i: {
     char: 'i',
     strokes: [
-      { d: 'M 500 420 L 500 780', hint: 'straight down' },
-      { d: DOT(500, 322), hint: 'add the dot' },
+      { d: 'M 500 425 L 500 780', hint: 'straight down' },
+      { d: DOT(500, 300), hint: 'add the dot' },
     ],
   },
   j: {
     char: 'j',
     strokes: [
-      { d: 'M 500 420 L 500 860 C 500 920 420 940 380 900', hint: 'down and hook' },
-      { d: DOT(500, 322), hint: 'add the dot' },
+      { d: 'M 500 425 L 500 860 C 500 920 420 940 380 900', hint: 'down and hook' },
+      { d: DOT(500, 300), hint: 'add the dot' },
     ],
   },
   k: {
     char: 'k',
     strokes: [
-      { d: 'M 380 200 L 380 780', hint: 'straight down' },
-      { d: 'M 540 420 L 380 580', hint: 'down to the middle' },
-      { d: 'M 540 780 L 380 580', hint: 'up to the corner' },
+      { d: 'M 386 281 L 386 780', hint: 'straight down' },
+      { d: 'M 540 425 L 386 580', hint: 'down to the middle' },
+      { d: 'M 540 780 L 386 580', hint: 'up to the corner' },
     ],
   },
   l: {
     char: 'l',
-    strokes: [{ d: 'M 500 200 L 500 780', hint: 'straight down' }],
+    strokes: [{ d: 'M 500 281 L 500 780', hint: 'straight down' }],
   },
   m: {
     char: 'm',
     strokes: [
-      { d: 'M 380 780 L 380 510 C 380 430 480 420 500 500 C 520 420 620 430 620 600 L 620 780', hint: 'up, around, around, down' },
+      { d: 'M 309 780 L 309 510 C 309 442 409 442 429 500 C 449 442 549 442 549 600 L 549 780', hint: 'up, around, around, down' },
     ],
   },
   n: {
     char: 'n',
     strokes: [
-      { d: 'M 380 780 L 380 510 C 380 430 540 420 580 500 C 600 600 600 700 600 780', hint: 'up and around' },
+      { d: 'M 387 780 L 387 510 C 387 442 545 442 585 500 C 605 600 605 700 605 780', hint: 'up and around' },
     ],
   },
   o: {
     char: 'o',
     strokes: [
       {
-        d: 'M 500 420 C 420 420 370 480 370 600 C 370 720 420 780 500 780 '
-          + 'C 580 780 630 720 630 600 C 630 480 580 420 500 420 Z',
+        d: 'M 500 455 C 572 455 631 523 631 606 C 631 689 572 757 500 757 '
+          + 'C 428 757 369 689 369 606 C 369 523 428 455 500 455 Z',
         hint: 'go around like a circle',
       },
     ],
@@ -321,28 +328,28 @@ export const LATIN_PRINT: StrokeSet = {
   p: {
     char: 'p',
     strokes: [
-      { d: 'M 380 440 L 380 900', hint: 'straight down' },
-      { d: 'M 380 470 C 380 420 600 420 600 590 C 600 760 380 760 380 690', hint: 'around the bump' },
+      { d: 'M 383 425 L 383 940', hint: 'straight down' },
+      { d: 'M 383 450 C 690 450 690 780 383 780', hint: 'around the bump' },
     ],
   },
   q: {
     char: 'q',
     strokes: [
-      { d: 'M 620 440 L 620 900', hint: 'straight down' },
-      { d: 'M 620 470 C 620 420 400 420 400 590 C 400 760 620 760 620 690', hint: 'around the bump' },
+      { d: 'M 622 425 L 622 940', hint: 'straight down' },
+      { d: 'M 622 450 C 315 450 315 780 622 780', hint: 'around the bump' },
     ],
   },
   r: {
     char: 'r',
     strokes: [
-      { d: 'M 380 420 L 380 780', hint: 'straight down' },
-      { d: 'M 380 510 C 380 430 500 420 540 480', hint: 'up and over a little' },
+      { d: 'M 416 425 L 416 780', hint: 'straight down' },
+      { d: 'M 416 510 C 416 442 530 442 570 480', hint: 'up and over a little' },
     ],
   },
   s: {
     char: 's',
     strokes: [
-      { d: 'M 600 470 C 600 420 420 420 420 490 C 420 560 600 580 600 660 C 600 770 400 770 400 710', hint: 'curve top, curve bottom' },
+      { d: 'M 600 468 C 600 425 420 425 420 490 C 420 560 600 580 600 660 C 600 770 400 770 400 710', hint: 'curve top, curve bottom' },
     ],
   },
   t: {
@@ -355,34 +362,34 @@ export const LATIN_PRINT: StrokeSet = {
   u: {
     char: 'u',
     strokes: [
-      { d: 'M 380 420 L 380 640 C 380 780 620 780 620 640 L 620 420', hint: 'down, around, up' },
+      { d: 'M 340 425 L 340 640 C 340 780 631 780 631 640 L 631 425', hint: 'down, around, up' },
     ],
   },
   v: {
     char: 'v',
-    strokes: [{ d: 'M 380 420 L 500 780 L 620 420', hint: 'down and up' }],
+    strokes: [{ d: 'M 355 425 L 500 780 L 645 425', hint: 'down and up' }],
   },
   w: {
     char: 'w',
-    strokes: [{ d: 'M 340 420 L 410 780 L 500 500 L 590 780 L 660 420', hint: 'down, up, down, up, down' }],
+    strokes: [{ d: 'M 281 425 L 360 780 L 500 500 L 640 780 L 719 425', hint: 'down, up, down, up, down' }],
   },
   x: {
     char: 'x',
     strokes: [
-      { d: 'M 380 420 L 620 780', hint: 'down to the right' },
-      { d: 'M 620 420 L 380 780', hint: 'down to the left' },
+      { d: 'M 362 425 L 638 780', hint: 'down to the right' },
+      { d: 'M 638 425 L 362 780', hint: 'down to the left' },
     ],
   },
   y: {
     char: 'y',
     strokes: [
-      { d: 'M 390 420 L 500 760', hint: 'down to the middle' },
-      { d: 'M 610 420 L 500 760 C 500 860 470 940 410 940', hint: 'down and tail' },
+      { d: 'M 350 425 L 500 760', hint: 'down to the middle' },
+      { d: 'M 650 425 L 500 760 C 500 860 470 940 410 940', hint: 'down and tail' },
     ],
   },
   z: {
     char: 'z',
-    strokes: [{ d: 'M 380 420 L 620 420 L 380 780 L 620 780', hint: 'across, down, across' }],
+    strokes: [{ d: 'M 387 425 L 613 425 L 387 780 L 613 780', hint: 'across, down, across' }],
   },
 
   // ---------------- Digits ----------------
@@ -390,8 +397,8 @@ export const LATIN_PRINT: StrokeSet = {
     char: '0',
     strokes: [
       {
-        d: 'M 500 200 C 400 200 340 300 340 490 C 340 680 400 780 500 780 '
-          + 'C 600 780 660 680 660 490 C 660 300 600 200 500 200 Z',
+        d: 'M 500 304 C 578 304 642 405 642 530 C 642 655 578 757 500 757 '
+          + 'C 422 757 358 655 358 530 C 358 405 422 304 500 304 Z',
         hint: 'start at the top and go around',
       },
     ],
@@ -399,27 +406,27 @@ export const LATIN_PRINT: StrokeSet = {
   '1': {
     char: '1',
     strokes: [
-      { d: 'M 420 300 L 500 200 L 500 780', hint: 'up, then straight down' },
+      { d: 'M 420 300 L 500 276 L 500 780', hint: 'up, then straight down' },
       { d: 'M 400 780 L 600 780', hint: 'across the bottom' },
     ],
   },
   '2': {
     char: '2',
     strokes: [
-      { d: 'M 380 320 C 380 220 620 220 620 360 C 620 470 380 620 360 780 L 640 780', hint: 'around the top, down and across' },
+      { d: 'M 380 320 C 380 290 620 290 620 360 C 620 470 380 620 360 780 L 640 780', hint: 'around the top, down and across' },
     ],
   },
   '3': {
     char: '3',
     strokes: [
-      { d: 'M 380 270 C 380 200 620 200 620 370 C 620 480 430 490 400 490 C 430 490 620 500 620 610 C 620 790 380 790 380 700', hint: 'around the top, around the bottom' },
+      { d: 'M 380 268 C 380 250 620 250 620 370 C 620 480 430 490 400 490 C 430 490 620 500 620 610 C 620 790 380 790 380 700', hint: 'around the top, around the bottom' },
     ],
   },
   '4': {
     char: '4',
     strokes: [
-      { d: 'M 400 780 L 600 380 L 600 780', hint: 'down, up, down' },
-      { d: 'M 420 580 L 640 580', hint: 'across the middle' },
+      { d: 'M 369 600 L 580 300 L 580 780', hint: 'down, up, down' },
+      { d: 'M 369 600 L 640 600', hint: 'across the middle' },
     ],
   },
   '5': {
@@ -442,7 +449,7 @@ export const LATIN_PRINT: StrokeSet = {
     char: '8',
     strokes: [
       {
-        d: 'M 580 620 C 580 720 420 720 420 600 C 420 500 560 500 560 380 C 560 280 440 280 440 380 C 440 480 580 500 580 620 Z',
+        d: 'M 580 625 C 580 750 420 750 420 605 C 420 500 560 500 560 380 C 560 305 440 305 440 380 C 440 480 580 500 580 625 Z',
         hint: 'around the bottom, around the top',
       },
     ],
@@ -450,7 +457,8 @@ export const LATIN_PRINT: StrokeSet = {
   '9': {
     char: '9',
     strokes: [
-      { d: 'M 420 700 C 420 580 580 580 580 460 C 580 280 460 220 420 280 C 380 340 420 420 500 420 C 580 420 600 360 580 300', hint: 'around the top, down' },
+      { d: 'M 476 305 C 538 305 584 361 584 430 C 584 499 538 555 476 555 C 414 555 368 499 368 430 C 368 361 414 305 476 305 Z', hint: 'around the top loop' },
+      { d: 'M 584 500 C 598 562 570 622 540 662 C 512 694 492 712 500 728 C 508 748 458 752 430 740', hint: 'down and curl the tail' },
     ],
   },
 };
